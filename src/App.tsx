@@ -4,7 +4,7 @@ function App() {
   return (
     <>
       <Heading>Banco XYZ</Heading>
-      <Button colorScheme='cyan'>Example</Button>
+      <Button colorScheme='cyan'>Test</Button>
     </>
   );
 }
