@@ -1,11 +1,13 @@
-import { Button, Heading } from '@chakra-ui/react';
+import { Box } from '@chakra-ui/react';
+import { NavbarPage } from 'components';
+import LoginPage from 'pages/LoginPage';
 
 function App() {
   return (
-    <>
-      <Heading>Banco XYZ</Heading>
-      <Button colorScheme='cyan'>Test</Button>
-    </>
+    <Box height={"100vh"}>
+      <NavbarPage />
+      <LoginPage />
+    </Box>
   );
 }
 

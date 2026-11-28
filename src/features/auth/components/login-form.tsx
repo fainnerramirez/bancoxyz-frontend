@@ -1,0 +1,50 @@
+import { Button, FormControl, FormLabel, Stack } from "@chakra-ui/react"
+import { useForm, type SubmitHandler } from "react-hook-form"
+import { CredentialsValue } from "types/types"
+import InputEmail from "./input-email"
+import InputPassword from "./input-password"
+
+const LoginForm = () => {
+    const {
+        register,
+        handleSubmit,
+        formState: { errors, isSubmitting },
+    } = useForm<CredentialsValue>({
+        defaultValues: { email: "", password: "" },
+    })
+
+    const onSubmit: SubmitHandler<CredentialsValue> = (data) => console.log("Credentials: ", data)
+
+    return (
+        <form onSubmit={handleSubmit(onSubmit)}>
+            <Stack spacing={4}>
+                <InputEmail
+                    error={errors.email?.message}
+                    {
+                    ...register("email",
+                        {
+                            required: "El correo electrónico es obligatorio",
+                            pattern: {
+                                value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                                message: "correo electrónico inválido",
+                            }
+                        })
+                    }
+                />
+                <InputPassword
+                    error={errors.password?.message}
+                    {
+                    ...register("password",
+                        {
+                            required: "La contraseña es obligatoria"
+                        }
+                    )
+                    }
+                />
+                <Button type="submit" isLoading={isSubmitting} colorScheme="carbon">Iniciar Sesión</Button>
+            </Stack>
+        </form>
+    )
+}
+
+export default LoginForm
