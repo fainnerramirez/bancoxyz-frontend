@@ -1,4 +1,4 @@
-import { Button, FormControl, FormHelperText, FormLabel, Input, InputGroup, InputProps, InputRightElement } from "@chakra-ui/react"
+import { Button, FormControl, FormErrorMessage, FormHelperText, FormLabel, Input, InputGroup, InputProps, InputRightElement } from "@chakra-ui/react"
 import { EyeClosedIcon, EyeIcon } from "@phosphor-icons/react"
 import { useState } from "react"
 
@@ -12,7 +12,7 @@ const InputPassword = ({ error, ...props }: InputPasswordProps) => {
     const handleShowPassword = () => setShow(!show)
 
     return (
-        <FormControl>
+        <FormControl isInvalid={!!error}>
             <FormLabel>Contraseña</FormLabel>
             <InputGroup size='md'>
                 <Input
@@ -26,8 +26,11 @@ const InputPassword = ({ error, ...props }: InputPasswordProps) => {
                     </Button>
                 </InputRightElement>
             </InputGroup>
-            <FormHelperText textAlign={"left"}>Debe tener al menos 4 caracteres.</FormHelperText>
-            {error && <FormHelperText role='alert' color={"red.400"}>{error}</FormHelperText>}
+            {error ? (
+                <FormErrorMessage textAlign={"left"}>{error}</FormErrorMessage>
+            ) : (
+                <FormHelperText textAlign={"left"}>Debe tener al menos 4 caracteres.</FormHelperText>
+            )}
         </FormControl>
     )
 }

@@ -6,10 +6,10 @@ interface InputEmailProps extends InputProps {
 
 const InputEmail = ({ error, ...props }: InputEmailProps) => {
     return (
-        <FormControl>
+        <FormControl isInvalid={!!error}>
             <FormLabel>Correo electrónico</FormLabel>
             <Input type='email' variant={"filled"} {...props}/>
-            {error && <FormHelperText role="alert" color={"red.400"}>{error}</FormHelperText>}
+            {error && <FormHelperText role="alert" color={"red.400"} textAlign={"left"}>{error}</FormHelperText>}
         </FormControl>
     )
 }

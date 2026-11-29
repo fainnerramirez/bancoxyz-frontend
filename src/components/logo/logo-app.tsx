@@ -1,10 +1,14 @@
-import { Flex, FlexProps, Heading, Image } from '@chakra-ui/react';
+import { Flex, FlexProps, Heading, Image, ImageProps } from '@chakra-ui/react';
 import logoImage from 'assets/images/logo-bancoxyz.png';
 
-const LogoApp = (props: FlexProps) => {
+interface LogoAppProps extends FlexProps {
+  iconSize?: ImageProps['boxSize'];
+}
+
+const LogoApp = ({ iconSize = "40px", ...props }: LogoAppProps) => {
   return (
     <Flex align="center" gap={3} {...props}>
-      <Image src={logoImage} alt="" boxSize="60px" objectFit="contain" />
+      <Image src={logoImage} alt="" boxSize={iconSize} objectFit="contain" />
       <Heading as="span" size="md" whiteSpace="nowrap" fontWeight={"extrabold"}>
         Banco XYZ
       </Heading>

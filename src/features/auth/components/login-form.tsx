@@ -43,7 +43,11 @@ const LoginForm = ({ onSubmitHandler }: LoginFormProps) => {
                     {
                     ...register("password",
                         {
-                            required: "La contraseña es obligatoria"
+                            required: "La contraseña es obligatoria",
+                            minLength: {
+                                value: 4,
+                                message: 'Debe tener al menos 4 caracteres',
+                            }
                         }
                     )
                     }

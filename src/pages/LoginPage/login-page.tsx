@@ -18,17 +18,22 @@ const LoginPage = () => {
         try {
             const response = await login(credentials)
             setSession(response);
-            toast.success(`Bienvenido ${session?.user?.name}`, {
-                description: "Iniciaste sesión correctamente."
+            toast.success(`Bienvenido ${response.user.name}`, {
+                description: "Iniciaste sesión correctamente.",
+                duration: 7000
             })
         } catch (err) {
 
             if (err instanceof AxiosError && err.response?.status === 401) {
-                toast.error('Correo o contraseña incorrectos.');
+                toast.error('Correo o contraseña incorrectos.', {
+                    duration: 5000
+                });
                 return;
             }
-            console.log("Error: ", err)
-            toast.error('No pudimos iniciar sesión. Inténtalo de nuevo.');
+            // console.log("Error: ", err)
+            toast.error('No pudimos iniciar sesión. Inténtalo de nuevo.', {
+                duration: 5000
+            });
         }
     };
 
@@ -78,7 +83,7 @@ const LoginPage = () => {
                 gap={10}
             >
                 <Flex direction={"column"} gap={2}>
-                    <LogoApp justify={"center"} direction={"column"} />
+                    <LogoApp justify={"center"} direction={"column"} iconSize={"60px"}/>
                     <Heading>¡Qué bueno verte!</Heading>
                     <Text color={textColor}>Inicia sesión para consultar tu saldo y hacer transferencias.</Text>
                 </Flex>
