@@ -1,6 +1,6 @@
 import { Button, FormControl, FormLabel, Stack } from "@chakra-ui/react"
 import { useForm, type SubmitHandler } from "react-hook-form"
-import { CredentialsValue } from "types/types"
+import { CredentialsValue } from "features/auth/types"
 import InputEmail from "./input-email"
 import InputPassword from "./input-password"
 
