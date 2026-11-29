@@ -4,4 +4,5 @@
 
 export const ENPOINTS = {
   login: '/api/login',
+  balance: '/api/balance'
 };

@@ -9,4 +9,12 @@ module.exports = function setupProxy(app) {
             pathRewrite: { '^/api/login': '/default/login' },
         })
     );
+    app.use(
+        '/api/balance',
+        createProxyMiddleware({
+            target: 'https://2k0ic4z7s5.execute-api.us-east-1.amazonaws.com',
+            changeOrigin: true,
+            pathRewrite: { '^/api/balance': '/default/balance' },
+        })
+    );
 };

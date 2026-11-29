@@ -1,7 +1,7 @@
 import { Box } from '@chakra-ui/react';
 import AppLayout from 'components/layout';
 import ProtectedRoute from 'components/ProtectedRoute';
-import { HomePage, LoginPage } from 'pages';
+import { DashboardPage, LoginPage } from 'pages';
 import { Route, Routes } from 'react-router-dom';
 
 function App() {
@@ -11,7 +11,7 @@ function App() {
         <Route path="/login" element={<LoginPage />} />
         <Route element={<ProtectedRoute />}>
           <Route element={<AppLayout />}>
-            <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<DashboardPage />} />
           </Route>
         </Route>
       </Routes>

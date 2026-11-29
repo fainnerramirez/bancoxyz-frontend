@@ -2,9 +2,9 @@ import { Box, Container, Flex, Heading, Image, Stack, Text, useColorModeValue } 
 import LoginForm from "features/auth/components/login-form"
 import LoginAsset from "./assets/login-asset.jpg"
 import LogoApp from "components/logo"
-import { useAuthStore } from "features/auth/store/authStore"
+import { useAuthStore } from "features/auth/store/auth-store"
 import { CredentialsValue } from "features/auth/types"
-import { login } from "features/auth/services/authService"
+import { login } from "features/auth/services/auth-service"
 import { AxiosError } from "axios"
 import { Navigate } from "react-router-dom"
 import { toast } from "sonner"
@@ -49,7 +49,7 @@ const LoginPage = () => {
             gap={10}
             flexDirection={{ base: "column", md: "row" }}
         >
-            <Stack display={{ base: "none", md: "block" }} width={{ base: "100%", md: "50%" }}>
+            <Stack display={{ base: "none", lg: "block" }} width={{ base: "100%", md: "50%" }}>
                 <Box position="relative" width={{ base: "50%", md: "100%" }} mx="auto">
                     <Image
                         src={LoginAsset}
@@ -83,11 +83,17 @@ const LoginPage = () => {
                 gap={10}
             >
                 <Flex direction={"column"} gap={2}>
-                    <LogoApp justify={"center"} direction={"column"} iconSize={"60px"}/>
+                    <LogoApp justify={"center"} direction={"column"} iconSize={"60px"} />
                     <Heading>¡Qué bueno verte!</Heading>
                     <Text color={textColor}>Inicia sesión para consultar tu saldo y hacer transferencias.</Text>
                 </Flex>
                 <LoginForm onSubmitHandler={handleLogin} />
+                <Text color={"gray.400"}>Cada paso que das hoy te acerca a tus sueños.
+                    <br />
+                    En {" "}
+                    <span style={{ fontWeight: "bolder" }}
+                    >Banco XYZ</span>, estamos contigo.
+                </Text>
             </Stack>
         </Container>
     )

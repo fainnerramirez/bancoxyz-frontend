@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { useAuthStore } from 'features/auth/store/authStore';
+import { useAuthStore } from 'features/auth/store/auth-store';
 
 export const http = axios.create();
 

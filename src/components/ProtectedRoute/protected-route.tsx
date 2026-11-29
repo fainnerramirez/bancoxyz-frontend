@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAuthStore } from 'features/auth/store/authStore';
+import { useAuthStore } from 'features/auth/store/auth-store';
 
 export default function ProtectedRoute() {
   const isLoggedIn = useAuthStore((state) => state.session && state.session !== null && state.session !== undefined);
