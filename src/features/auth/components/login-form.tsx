@@ -4,7 +4,11 @@ import { CredentialsValue } from "features/auth/types"
 import InputEmail from "./input-email"
 import InputPassword from "./input-password"
 
-const LoginForm = () => {
+type LoginFormProps = {
+    onSubmitHandler: (formValues: CredentialsValue) => Promise<void>
+}
+
+const LoginForm = ({ onSubmitHandler }: LoginFormProps) => {
     const {
         register,
         handleSubmit,
@@ -13,7 +17,7 @@ const LoginForm = () => {
         defaultValues: { email: "", password: "" },
     })
 
-    const onSubmit: SubmitHandler<CredentialsValue> = (data) => console.log("Credentials: ", data)
+    const onSubmit: SubmitHandler<CredentialsValue> = (data) => onSubmitHandler(data)
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>

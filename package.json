@@ -23,6 +23,7 @@
     "react-hook-form": "^7.92.0",
     "react-router-dom": "^6.30.6",
     "react-scripts": "5.0.1",
+    "sonner": "^2.0.8",
     "typescript": "^4.9.5",
     "web-vitals": "^2.1.4",
     "zustand": "^5.1.0"
@@ -50,5 +51,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "http-proxy-middleware": "^2.0.12"
   }
 }

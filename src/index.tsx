@@ -5,6 +5,8 @@ import reportWebVitals from './reportWebVitals';
 import { ChakraProvider, ColorModeScript } from '@chakra-ui/react';
 import { theme } from 'theme/theme';
 import { BrowserRouter } from 'react-router-dom';
+import { Toaster } from 'sonner';
+import AppToaster from 'components/AppToaster/app-toaster';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
@@ -16,6 +18,7 @@ root.render(
     <ChakraProvider theme={theme}>
       <BrowserRouter>
         <App />
+        <AppToaster />
       </BrowserRouter>
     </ChakraProvider>
   </React.StrictMode>
