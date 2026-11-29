@@ -17,4 +17,20 @@ module.exports = function setupProxy(app) {
             pathRewrite: { '^/api/balance': '/default/balance' },
         })
     );
+    app.use(
+        '/api/transfer',
+        createProxyMiddleware({
+            target: 'https://ofqx4zxgcf.execute-api.us-east-1.amazonaws.com',
+            changeOrigin: true,
+            pathRewrite: { '^/api/transfer': '/default/transfer' },
+        })
+    );
+    app.use(
+        '/api/transferList',
+        createProxyMiddleware({
+            target: 'https://n0qaa2fx3c.execute-api.us-east-1.amazonaws.com',
+            changeOrigin: true,
+            pathRewrite: { '^/api/transferList': '/default/transferList' },
+        })
+    );
 };

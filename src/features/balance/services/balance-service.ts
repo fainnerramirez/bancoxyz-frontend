@@ -4,6 +4,6 @@ import { ENPOINTS } from "api/enpoints"
 
 export const getBalance = async () => {
     const { data } = await http.get<Balance>(ENPOINTS.balance);
-    console.log("data balance: ", data)
+    // console.log("data balance: ", data)
     return data;
 }

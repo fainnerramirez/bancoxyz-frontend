@@ -1,14 +1,34 @@
-import { Flex } from "@chakra-ui/react"
-import LogoApp from "./logo"
-import ColorModeButton from "./ColorModeButton/ColorModeButton"
+import { Flex, IconButton } from '@chakra-ui/react';
+import { SignOutIcon } from '@phosphor-icons/react';
+import { useAuthStore } from 'features/auth/store/auth-store';
+import ColorModeButton from './ColorModeButton/ColorModeButton';
+import LogoApp from './logo';
 
-const NavbarPage = () => {
-    return (
-        <Flex as="nav" gap={2} p={4} borderBottomWidth="1px" justifyContent={{ base: "space-between", md: "space-around" }} >
-            <LogoApp />
-            <ColorModeButton />
-        </Flex>
-    )
-}
+const Navbar = () => {
+  const logout = useAuthStore((state) => state.logout);
 
-export default NavbarPage
+  return (
+    <Flex
+      as="header"
+      align="center"
+      justify="space-between"
+      px={{ base: 4, md: 8 }}
+      py={3}
+      borderBottomWidth="1px"
+    >
+      <LogoApp />
+
+      <Flex align="center" gap={2}>
+        <ColorModeButton />
+        <IconButton
+          variant="ghost"
+          aria-label="Cerrar sesión"
+          icon={<SignOutIcon size={20} />}
+          onClick={logout}
+        />
+      </Flex>
+    </Flex>
+  );
+};
+
+export default Navbar;
