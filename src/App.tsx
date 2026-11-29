@@ -4,8 +4,8 @@ import LoginPage from 'pages/LoginPage';
 
 function App() {
   return (
-    <Box height={"100vh"}>
-      <NavbarPage />
+    <Box minH={"100dvh"} display="flex" flexDirection="column">
+      {/* <NavbarPage /> */}
       <LoginPage />
     </Box>
   );

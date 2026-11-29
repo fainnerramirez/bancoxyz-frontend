@@ -16,9 +16,8 @@ const InputPassword = ({ error, ...props }: InputPasswordProps) => {
             <FormLabel>Contraseña</FormLabel>
             <InputGroup size='md'>
                 <Input
-                    pr='4.5rem'
                     type={show ? 'text' : 'password'}
-                    placeholder='Ingresa tu contraseña'
+                    variant={"filled"}
                     {...props}
                 />
                 <InputRightElement width='4.5rem'>
@@ -27,7 +26,7 @@ const InputPassword = ({ error, ...props }: InputPasswordProps) => {
                     </Button>
                 </InputRightElement>
             </InputGroup>
-            <FormHelperText>Debe tener al menos 4 caracteres.</FormHelperText>
+            <FormHelperText textAlign={"left"}>Debe tener al menos 4 caracteres.</FormHelperText>
             {error && <FormHelperText role='alert' color={"red.400"}>{error}</FormHelperText>}
         </FormControl>
     )

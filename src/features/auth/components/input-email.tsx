@@ -8,7 +8,7 @@ const InputEmail = ({ error, ...props }: InputEmailProps) => {
     return (
         <FormControl>
             <FormLabel>Correo electrónico</FormLabel>
-            <Input type='email' {...props}/>
+            <Input type='email' variant={"filled"} {...props}/>
             {error && <FormHelperText role="alert" color={"red.400"}>{error}</FormHelperText>}
         </FormControl>
     )

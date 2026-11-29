@@ -27,7 +27,16 @@ const theme = extendTheme({
         Button: {
             defaultProps: { colorScheme: 'carbon' },
         }
-    }
+    },
+    config: {
+        initialColorMode: 'light',
+        useSystemColorMode: false,
+    },
+    semanticTokens: {
+        colors: {
+            surface: { default: 'gray.50', _dark: 'gray.700' },
+        },
+    },
 })
 
 export { theme }

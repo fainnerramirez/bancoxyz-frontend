@@ -20,6 +20,7 @@ const LoginForm = () => {
             <Stack spacing={4}>
                 <InputEmail
                     error={errors.email?.message}
+                    placeholder="Ingresa tu correo"
                     {
                     ...register("email",
                         {
@@ -33,6 +34,8 @@ const LoginForm = () => {
                 />
                 <InputPassword
                     error={errors.password?.message}
+                    placeholder='Ingresa tu contraseña'
+                    pr='4.5rem'
                     {
                     ...register("password",
                         {
