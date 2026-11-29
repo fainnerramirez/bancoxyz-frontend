@@ -16,3 +16,8 @@ export interface TransferListResponse {
   message: string;
   transfers: Transfer[];
 }
+
+export interface TransferResponse {
+  status: 'success' | 'error';
+  message: string;
+}
