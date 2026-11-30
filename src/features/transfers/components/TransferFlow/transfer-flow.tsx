@@ -16,9 +16,11 @@ import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
 import TransferConfirmModal from 'features/transfers/components/TransferConfirmModal/transfer-confirm-modal';
 import TransferForm, { TransferFormValues } from 'features/transfers/components/TransferForm/transfer-form';
+import TransferReceipt from 'features/transfers/components/TransferReceipt/transfer-receipt';
 import { createTransfer } from 'features/transfers/services/transfer-list-service';
 import { getToday } from 'features/transfers/utils/get-today';
 import successTransfer from 'pages/Transfers/assets/success-transfer.png';
+import errorIllustration from 'assets/images/error.png';
 import { MotionCard } from 'components/motion/page-motion';
 
 interface TransferFlowProps {
@@ -36,6 +38,12 @@ export default function TransferFlow({
 }: TransferFlowProps) {
   const [draft, setDraft] = useState<TransferFormValues | null>(null);
   const [completed, setCompleted] = useState<TransferFormValues | null>(null);
+  const [failed, setFailed] = useState<{
+    transfer: TransferFormValues;
+    message: string;
+    issuedAt: Date;
+  } | null>(null);
+  const [receiptIssuedAt, setReceiptIssuedAt] = useState<Date | null>(null);
   const [isSending, setIsSending] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
 
@@ -45,11 +53,17 @@ export default function TransferFlow({
     try {
       await createTransfer({ ...draft, currency });
       setCompleted(draft);
+      setReceiptIssuedAt(new Date());
       setShowConfetti(true);
       setDraft(null);
       onSuccess();
     } catch (err) {
       const isInvalid = err instanceof AxiosError && err.response?.status === 400;
+      const message = isInvalid
+        ? 'Los datos enviados no fueron aceptados.'
+        : 'No se pudo completar la transferencia.';
+      setFailed({ transfer: draft, message, issuedAt: new Date() });
+      setDraft(null);
       toast.error(
         isInvalid
           ? 'Revisa los datos de la transferencia.'
@@ -59,6 +73,72 @@ export default function TransferFlow({
       setIsSending(false);
     }
   };
+
+  if (failed) {
+    return (
+      <Box w="full" maxW="560px" mx="auto" py={{ base: 4, md: 8 }}>
+        <MotionCard>
+          <Stack
+            align="center"
+            spacing={5}
+            textAlign="center"
+            borderWidth="1px"
+            borderColor="#D7E4F0"
+            borderRadius="2xl"
+            bg="white"
+            _dark={{ borderColor: '#3B5A78', bg: 'gray.800' }}
+            boxShadow="lg"
+            p={{ base: 6, md: 10 }}
+          >
+            <Image
+              src={errorIllustration}
+              alt="Mascota de Banco XYZ indicando que la transferencia no se completó"
+              objectFit="contain"
+              boxSize={{ base: '160px', md: '190px' }}
+            />
+            <Box>
+              <Heading as="h1" size="lg">No pudimos completar la transferencia</Heading>
+              <Text mt={2} color="gray.600" _dark={{ color: 'gray.300' }}>
+                {failed.message}
+              </Text>
+            </Box>
+            <Box w="full" p={5} borderRadius="xl" bg="blue.50" _dark={{ bg: 'blue.900' }}>
+              <Text fontSize="sm" color="gray.600" _dark={{ color: 'blue.100' }}>
+                Monto solicitado
+              </Text>
+              <Heading size="lg" mt={1}>
+                {currency} {failed.transfer.value.toLocaleString('es-CO')}
+              </Heading>
+              <Text mt={2} fontSize="sm">
+                Documento {failed.transfer.payeerDocument}
+              </Text>
+            </Box>
+            <Stack w="full" spacing={3}>
+              <TransferReceipt
+                transfer={failed.transfer}
+                currency={currency}
+                status="error"
+                issuedAt={failed.issuedAt}
+                failureMessage={failed.message}
+              />
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setFailed(null);
+                  setDraft(null);
+                }}
+              >
+                Intentar otra transferencia
+              </Button>
+              <Button as={Link} to="/" variant="ghost">
+                Volver al inicio
+              </Button>
+            </Stack>
+          </Stack>
+        </MotionCard>
+      </Box>
+    );
+  }
 
   if (completed) {
     const isScheduled = completed.transferDate > getToday();
@@ -123,11 +203,20 @@ export default function TransferFlow({
               </Text>
             </Box>
             <Stack w="full" spacing={3}>
+              {receiptIssuedAt && (
+                <TransferReceipt
+                  transfer={completed}
+                  currency={currency}
+                  status="success"
+                  issuedAt={receiptIssuedAt}
+                />
+              )}
               <Button
                 size="lg"
                 onClick={() => {
                   setShowConfetti(false);
                   setCompleted(null);
+                  setReceiptIssuedAt(null);
                 }}
               >
                 Hacer otra transferencia
