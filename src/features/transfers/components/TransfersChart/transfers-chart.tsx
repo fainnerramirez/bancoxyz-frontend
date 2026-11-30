@@ -2,6 +2,7 @@ import { Box, Heading, Text, useColorModeValue } from '@chakra-ui/react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Transfer } from 'features/transfers/types';
 import { getMonthlyTotals } from 'features/transfers/utils/get-monthly-totals';
+import { MotionCard } from 'components/motion/page-motion';
 
 interface TransfersChartProps {
   transfers: Transfer[];
@@ -20,6 +21,7 @@ export default function TransfersChart({ transfers, currency }: TransfersChartPr
   const data = getMonthlyTotals(transfers, currency, today);
 
   return (
+    <MotionCard>
     <Box
       position="relative"
       zIndex={10}
@@ -59,5 +61,6 @@ export default function TransfersChart({ transfers, currency }: TransfersChartPr
         </Box>
       )}
     </Box>
+    </MotionCard>
   );
 }

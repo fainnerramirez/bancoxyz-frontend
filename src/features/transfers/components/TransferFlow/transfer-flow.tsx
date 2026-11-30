@@ -19,6 +19,7 @@ import TransferForm, { TransferFormValues } from 'features/transfers/components/
 import { createTransfer } from 'features/transfers/services/transfer-list-service';
 import { getToday } from 'features/transfers/utils/get-today';
 import successTransfer from 'pages/Transfers/assets/success-transfer.png';
+import { MotionCard } from 'components/motion/page-motion';
 
 interface TransferFlowProps {
   currency: string;
@@ -81,6 +82,7 @@ export default function TransferFlow({
           position="relative"
           zIndex={1}
         >
+          <MotionCard>
           <Stack
             align="center"
             spacing={5}
@@ -135,6 +137,7 @@ export default function TransferFlow({
               </Button>
             </Stack>
           </Stack>
+          </MotionCard>
         </Box>
       </>
     );
@@ -142,6 +145,7 @@ export default function TransferFlow({
 
   return (
     <Stack spacing={{ base: 5, md: 7 }} w="full" maxW="container.md" mx="auto" py={{ base: 3, md: 6 }}>
+      <MotionCard>
       <Box
         as="header"
         position="relative"
@@ -186,7 +190,9 @@ export default function TransferFlow({
           />
         </Flex>
       </Box>
+      </MotionCard>
 
+      <MotionCard delay={0.06}>
       <Box
         borderWidth="1px"
         borderColor="#D7E4F0"
@@ -225,6 +231,7 @@ export default function TransferFlow({
           onSubmit={setDraft}
         />
       </Box>
+      </MotionCard>
 
       <HStack justify="center" spacing={2} color="gray.500">
         <ShieldCheckIcon size={16} aria-hidden="true" />

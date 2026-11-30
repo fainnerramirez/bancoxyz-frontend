@@ -3,6 +3,7 @@ import { useForm, type SubmitHandler } from "react-hook-form"
 import { CredentialsValue } from "features/auth/types"
 import InputEmail from "./input-email"
 import InputPassword from "./input-password"
+import { MotionCard } from "components/motion/page-motion"
 
 type LoginFormProps = {
     onSubmitHandler: (formValues: CredentialsValue) => Promise<void>
@@ -21,6 +22,7 @@ const LoginForm = ({ onSubmitHandler }: LoginFormProps) => {
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
+            <MotionCard delay={0.12}>
             <Stack spacing={4}>
                 <InputEmail
                     error={errors.email?.message}
@@ -54,6 +56,7 @@ const LoginForm = ({ onSubmitHandler }: LoginFormProps) => {
                 />
                 <Button type="submit" isLoading={isSubmitting} colorScheme="carbon">Iniciar Sesión</Button>
             </Stack>
+            </MotionCard>
         </form>
     )
 }

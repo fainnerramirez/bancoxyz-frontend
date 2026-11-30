@@ -14,12 +14,15 @@ import { ClockCounterClockwiseIcon } from '@phosphor-icons/react';
 import TransferHistory from 'features/transfers/components/TransferHistory/transfer-history';
 import { useTransfers } from 'features/transfers/hook/useTransfers';
 import mascot from './assets/history-asset.png';
+import { MotionCard, PageMotion } from 'components/motion/page-motion';
 
 const HistoryPage = () => {
   const { transfers, isLoading, error, fetchTransfers } = useTransfers();
 
   return (
+    <PageMotion>
     <Stack spacing={{ base: 5, md: 7 }} w="full" maxW="container.xl" mx="auto">
+      <MotionCard delay={0.08}>
       <Box
         as="header"
         position="relative"
@@ -132,7 +135,9 @@ const HistoryPage = () => {
           <TransferHistory transfers={transfers} />
         )}
       </Box>
+      </MotionCard>
     </Stack>
+    </PageMotion>
   );
 };
 

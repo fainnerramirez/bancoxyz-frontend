@@ -8,6 +8,7 @@ import { login } from "features/auth/services/auth-service"
 import { AxiosError } from "axios"
 import { Navigate } from "react-router-dom"
 import { toast } from "sonner"
+import { PageMotion, MotionCard } from "components/motion/page-motion"
 
 const LoginPage = () => {
     const session = useAuthStore((state) => state.session);
@@ -49,7 +50,8 @@ const LoginPage = () => {
             gap={10}
             flexDirection={{ base: "column", md: "row" }}
         >
-            <Stack display={{ base: "none", lg: "block" }} width={{ base: "100%", md: "50%" }}>
+            <PageMotion>
+            <Stack display={{ base: "none", lg: "block" }} width="100%">
                 <Box position="relative" width={{ base: "50%", md: "100%" }} mx="auto">
                     <Image
                         src={LoginAsset}
@@ -76,8 +78,10 @@ const LoginPage = () => {
                     </Text>
                 </Box>
             </Stack>
+            </PageMotion>
+            <MotionCard>
             <Stack
-                width={{ base: "100%", md: "50%" }}
+                width="100%"
                 direction={"column"}
                 textAlign={"center"}
                 gap={10}
@@ -95,6 +99,7 @@ const LoginPage = () => {
                     >Banco XYZ</span>, estamos contigo.
                 </Text>
             </Stack>
+            </MotionCard>
         </Container>
     )
 }

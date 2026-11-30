@@ -14,6 +14,7 @@ import { useBalanceStore } from 'features/balance/store/balance-store';
 import TransferFlow from 'features/transfers/components/TransferFlow/transfer-flow';
 import { useLocation } from 'react-router-dom';
 import mascot from './assets/transferencia-asset.png';
+import { PageMotion } from 'components/motion/page-motion';
 
 const TransferPage = () => {
 
@@ -30,7 +31,8 @@ const TransferPage = () => {
     if (error) return <Button onClick={fetchBalance}>{error} Reintentar</Button>;
 
     return (
-        balance ? (
+        <PageMotion>
+        {balance ? (
             <Grid
                 w="full"
                 maxW="container.xl"
@@ -123,7 +125,8 @@ const TransferPage = () => {
             <Box w="full" maxW="480px" mx="auto">
                 <Skeleton h="300px" borderRadius="2xl" />
             </Box>
-        )
+        )}
+        </PageMotion>
     );
 };
 

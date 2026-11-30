@@ -2,6 +2,7 @@ import { Box, Button, Flex, IconButton, Skeleton, Text } from '@chakra-ui/react'
 import { ArrowsLeftRightIcon, EyeIcon, EyeSlashIcon, WifiHighIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { MotionCard } from 'components/motion/page-motion';
 
 interface BalanceCardProps {
   balance: number;
@@ -25,6 +26,7 @@ export default function BalanceCard({ balance, currency, isLoading = false }: Ba
   const [isVisible, setIsVisible] = useState(true);
 
   return (
+    <MotionCard>
     <Flex direction="column" gap={4} w="full" maxW="full">
       <Flex
         direction="column"
@@ -145,5 +147,6 @@ export default function BalanceCard({ balance, currency, isLoading = false }: Ba
         Hacer transferencia
       </Button>
     </Flex>
+    </MotionCard>
   );
 }
