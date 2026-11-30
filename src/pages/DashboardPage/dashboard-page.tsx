@@ -20,7 +20,7 @@ import TransfersOverview from 'features/transfers/components/TransfersOverview/t
 import { useTransfers } from 'features/transfers/hook/useTransfers';
 import { useEffect } from 'react';
 import mascot from './assets/saldo-asset.png';
-import { MotionCard, PageMotion } from 'components/motion/page-motion';
+import { PageMotion } from 'components/motion/page-motion';
 
 const DashboardPage = () => {
   const { balance, error, isLoading: isBalanceLoading, fetchBalance } = useBalanceStore();
