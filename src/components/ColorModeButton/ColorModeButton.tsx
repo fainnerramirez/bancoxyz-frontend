@@ -7,10 +7,14 @@ export default function ColorModeButton() {
 
   return (
     <IconButton
-      variant="solid"
+      variant="ghost"
       aria-label={isDark ? 'Activar tema claro' : 'Activar tema oscuro'}
       icon={isDark ? <SunIcon size={20} /> : <MoonIcon size={20} />}
       onClick={toggleColorMode}
+      color="app.textMuted"
+      borderRadius="lg"
+      _hover={{ bg: 'app.surfaceSunken', color: 'app.text' }}
+      _active={{ bg: 'app.surfaceSunken' }}
     />
   );
 }

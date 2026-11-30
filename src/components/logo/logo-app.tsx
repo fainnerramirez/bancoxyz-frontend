@@ -9,7 +9,7 @@ const LogoApp = ({ iconSize = "40px", ...props }: LogoAppProps) => {
   return (
     <Flex align="center" gap={3} {...props}>
       <Image src={logoImage} alt="" boxSize={iconSize} objectFit="contain" />
-      <Heading as="span" size="md" whiteSpace="nowrap" fontWeight={"extrabold"}>
+      <Heading as="span" size="md" whiteSpace="nowrap" fontWeight="extrabold" color="app.text">
         Banco XYZ
       </Heading>
     </Flex>

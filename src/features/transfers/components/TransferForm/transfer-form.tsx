@@ -258,7 +258,8 @@ export default function TransferForm({
               size="lg"
               variant="outline"
               onClick={() => setStep(1)}
-              flex={1}
+              w={{ base: 'full', sm: 'auto' }}
+              flex={{ base: 'none', sm: 1 }}
               _dark={{
                 color: 'blue.200',
                 borderColor: 'blue.300',
@@ -270,7 +271,8 @@ export default function TransferForm({
             <Button
               type="submit"
               size="lg"
-              flex={1}
+              w={{ base: 'full', sm: 'auto' }}
+              flex={{ base: 'none', sm: 1 }}
               _dark={{
                 bg: 'blue.300',
                 color: 'gray.900',
