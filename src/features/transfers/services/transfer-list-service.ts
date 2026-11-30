@@ -13,7 +13,7 @@ export async function getTransfers(): Promise<Transfer[]> {
 export async function createTransfer(transfer: TransferRequest): Promise<void> {
 
     const { data } = await http.post<TransferResponse>(ENPOINTS.transfer, transfer);
-    console.log("data transfer create: ", data)
+    // console.log("data transfer create: ", data)
 
     if(data.status !== "success"){
         throw new Error(data.message ?? "No se pudo realizar la transferencia.")

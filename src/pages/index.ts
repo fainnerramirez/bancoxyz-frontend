@@ -1,3 +1,5 @@
 export { default as LoginPage } from "./LoginPage/login-page"
 export { default as DashboardPage } from "./DashboardPage/dashboard-page"
 export { default as TrasferPage } from "./Transfers/transfer-page"
+export { default as NotFoundPage } from "./NotFound/not-found-page"
+export { default as HistoryPage } from "./HistoryPage/history-page"

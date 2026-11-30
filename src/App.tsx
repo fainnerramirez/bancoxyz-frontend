@@ -1,7 +1,8 @@
 import { Box } from '@chakra-ui/react';
 import AppLayout from 'components/layout';
 import ProtectedRoute from 'components/ProtectedRoute';
-import { DashboardPage, LoginPage } from 'pages';
+import { DashboardPage, LoginPage, NotFoundPage } from 'pages';
+import HistoryPage from 'pages/HistoryPage/history-page';
 import TransferPage from 'pages/Transfers/transfer-page';
 import { Route, Routes } from 'react-router-dom';
 
@@ -14,8 +15,10 @@ function App() {
           <Route element={<AppLayout />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path='/transfer' element={<TransferPage />} />
+            <Route path='/history' element={<HistoryPage />} />
           </Route>
         </Route>
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Box>
   );

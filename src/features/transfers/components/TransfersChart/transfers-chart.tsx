@@ -11,8 +11,18 @@ interface TransfersChartProps {
 const format = (value: number) => value.toLocaleString('es-CO');
 
 export default function TransfersChart({ transfers, currency }: TransfersChartProps) {
-  const [light, dark, axis] = useToken('colors', ['green.600', 'green.300', 'gray.500']);
-  const barColor = useColorModeValue(light, dark);
+  const [lightBar, darkBar, lightAxis, darkAxis, lightTooltip, darkTooltip] = useToken('colors', [
+    'mascot.skinShadow',
+    'mascot.skinLight',
+    'mascot.eye',
+    'mascot.furShadow',
+    'mascot.furLight',
+    'mascot.eye',
+  ]);
+  const barColor = useColorModeValue(lightBar, darkBar);
+  const axisColor = useColorModeValue(lightAxis, darkAxis);
+  const tooltipBackground = useColorModeValue(lightTooltip, darkTooltip);
+  const tooltipColor = useColorModeValue(darkTooltip, lightTooltip);
 
   const today = new Date().toLocaleDateString('en-CA');
   const data = getMonthlyTotals(transfers, currency, today);
@@ -30,11 +40,16 @@ export default function TransfersChart({ transfers, currency }: TransfersChartPr
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.3} />
-              <XAxis dataKey="label" stroke={axis} fontSize={12} />
-              <YAxis stroke={axis} fontSize={12} width={70} tickFormatter={format} />
+              <XAxis dataKey="label" stroke={axisColor} fontSize={12} />
+              <YAxis stroke={axisColor} fontSize={12} width={70} tickFormatter={format} />
               <Tooltip
                 formatter={(value: number) => [format(value), 'Total']}
-                contentStyle={{ color: '#1a202c', borderRadius: 8 }}
+                contentStyle={{
+                  color: tooltipColor,
+                  backgroundColor: tooltipBackground,
+                  borderColor: axisColor,
+                  borderRadius: 8,
+                }}
                 cursor={{ fillOpacity: 0.1 }}
               />
               <Bar dataKey="total" fill={barColor} radius={[6, 6, 0, 0]} maxBarSize={48} />

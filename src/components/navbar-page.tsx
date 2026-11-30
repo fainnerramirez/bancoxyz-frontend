@@ -3,6 +3,7 @@ import { SignOutIcon } from '@phosphor-icons/react';
 import { useAuthStore } from 'features/auth/store/auth-store';
 import ColorModeButton from './ColorModeButton/ColorModeButton';
 import LogoApp from './logo';
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const logout = useAuthStore((state) => state.logout);
@@ -16,7 +17,9 @@ const Navbar = () => {
       py={3}
       borderBottomWidth="1px"
     >
-      <LogoApp />
+      <Link to={"/"}>
+        <LogoApp />
+      </Link>
 
       <Flex align="center" gap={2}>
         <ColorModeButton />
