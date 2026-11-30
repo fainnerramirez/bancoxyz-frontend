@@ -14,7 +14,7 @@ interface TransferConfirmModalProps {
 
 const Detail = ({ label, value }: { label: string; value: string }) => (
   <Flex justify="space-between" gap={4}>
-    <Text color="gray.500">{label}</Text>
+    <Text color="gray.500" _dark={{ color: 'app.textMuted' }}>{label}</Text>
     <Text fontWeight="bold">{value}</Text>
   </Flex>
 );
@@ -43,8 +43,27 @@ export default function TransferConfirmModal({
           )}
         </ModalBody>
         <ModalFooter gap={3}>
-          <Button variant="ghost" onClick={onCancel} isDisabled={isSending}>Editar</Button>
-          <Button colorScheme="carbon" onClick={onConfirm} isLoading={isSending}>Confirmar</Button>
+          <Button
+            variant="ghost"
+            onClick={onCancel}
+            isDisabled={isSending}
+            _dark={{ color: 'blue.200', _hover: { bg: 'blue.900' } }}
+          >
+            Editar
+          </Button>
+          <Button
+            colorScheme="carbon"
+            onClick={onConfirm}
+            isLoading={isSending}
+            _dark={{
+              bg: 'blue.300',
+              color: 'gray.900',
+              _hover: { bg: 'blue.200' },
+              _active: { bg: 'blue.400' },
+            }}
+          >
+            Confirmar
+          </Button>
         </ModalFooter>
       </ModalContent>
     </Modal>

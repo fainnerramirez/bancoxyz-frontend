@@ -28,7 +28,21 @@ const TransferPage = () => {
         fetchBalance();
     }, [fetchBalance]);
 
-    if (error) return <Button onClick={fetchBalance}>{error} Reintentar</Button>;
+    if (error) {
+        return (
+            <Button
+                onClick={fetchBalance}
+                _dark={{
+                    bg: 'blue.300',
+                    color: 'gray.900',
+                    _hover: { bg: 'blue.200' },
+                    _active: { bg: 'blue.400' },
+                }}
+            >
+                {error} Reintentar
+            </Button>
+        );
+    }
 
     return (
         <PageMotion>

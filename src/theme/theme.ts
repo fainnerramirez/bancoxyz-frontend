@@ -10,6 +10,14 @@ const theme = extendTheme({
             html: {
                 scrollBehavior: 'smooth',
             },
+            body: {
+                minHeight: '100%',
+                bg: 'app.canvas',
+                color: 'app.text',
+            },
+            '#root': {
+                minHeight: '100%',
+            },
             '@media (prefers-reduced-motion: reduce)': {
                 html: {
                     scrollBehavior: 'auto',
@@ -60,7 +68,16 @@ const theme = extendTheme({
     },
     semanticTokens: {
         colors: {
-            surface: { default: 'gray.50', _dark: 'gray.700' },
+            app: {
+                canvas: { default: 'gray.50', _dark: '#0B1220' },
+                surface: { default: 'white', _dark: '#142239' },
+                surfaceRaised: { default: 'white', _dark: '#1B2C43' },
+                surfaceSunken: { default: 'gray.50', _dark: '#101B2B' },
+                border: { default: 'gray.200', _dark: '#2D405A' },
+                text: { default: 'gray.800', _dark: '#E7EEF8' },
+                textMuted: { default: 'gray.600', _dark: '#A9B8CC' },
+            },
+            surface: { default: 'gray.50', _dark: '#1B2C43' },
         },
     },
 })

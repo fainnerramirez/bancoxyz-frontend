@@ -178,6 +178,12 @@ export default function TransferReceipt(props: TransferReceiptProps) {
           colorScheme={props.status === 'success' ? 'carbon' : 'blue'}
           isDisabled={loading}
           cursor={loading ? 'wait' : 'pointer'}
+          _dark={{
+            bg: 'blue.300',
+            color: 'gray.900',
+            _hover: { bg: 'blue.200' },
+            _active: { bg: 'blue.400' },
+          }}
         >
           {loading ? 'Preparando comprobante...' : 'Descargar comprobante PDF'}
         </Button>

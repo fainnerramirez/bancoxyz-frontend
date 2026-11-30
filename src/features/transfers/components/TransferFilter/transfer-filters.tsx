@@ -37,7 +37,7 @@ export default function TransferFilters({ filters, onChange }: TransferFiltersPr
       borderRadius="xl"
       bg="blue.50"
       p={{ base: 3, md: 4 }}
-      _dark={{ borderColor: '#3B5A78', bg: 'gray.900' }}
+      _dark={{ borderColor: 'app.border', bg: 'app.surfaceSunken' }}
     >
       <Box
         display="flex"
@@ -58,7 +58,7 @@ export default function TransferFilters({ filters, onChange }: TransferFiltersPr
             bg="white"
             borderColor="blue.100"
             borderRadius="lg"
-            _dark={{ bg: 'gray.800', borderColor: 'gray.700' }}
+            _dark={{ bg: 'app.surfaceRaised', borderColor: 'app.border' }}
             _focusVisible={{ borderColor: 'blue.400', boxShadow: '0 0 0 1px var(--chakra-colors-blue-400)' }}
           />
         </InputGroup>
@@ -135,7 +135,7 @@ export default function TransferFilters({ filters, onChange }: TransferFiltersPr
                 bg="white"
                 borderColor="blue.100"
                 borderRadius="lg"
-                _dark={{ bg: 'gray.800', borderColor: 'gray.700' }}
+                _dark={{ bg: 'app.surfaceRaised', borderColor: 'app.border' }}
                 _focusVisible={{
                   borderColor: 'blue.400',
                   boxShadow: '0 0 0 1px var(--chakra-colors-blue-400)',

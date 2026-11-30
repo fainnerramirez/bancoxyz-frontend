@@ -62,7 +62,7 @@ export default function TransferTable({ transfers }: { transfers: Transfer[] }) 
             borderColor="mascot.furShadow"
             borderRadius="xl"
             bg="white"
-            _dark={{ borderColor: 'gray.700', bg: 'gray.800' }}
+            _dark={{ borderColor: 'app.border', bg: 'app.surface' }}
           >
             <Stack spacing={2} minW={0}>
               <Recipient transfer={transfer} />
@@ -82,10 +82,10 @@ export default function TransferTable({ transfers }: { transfers: Transfer[] }) 
         borderRadius="2xl"
         overflow="hidden"
         bg="white"
-        _dark={{ borderColor: 'gray.700', bg: 'gray.800' }}
+        _dark={{ borderColor: 'app.border', bg: 'app.surface' }}
       >
         <Table size="md">
-          <Thead bg="mascot.fur" _dark={{ bg: 'gray.700' }}>
+          <Thead bg="mascot.fur" _dark={{ bg: 'app.surfaceRaised' }}>
             <Tr>
               <Th
                 py={4}

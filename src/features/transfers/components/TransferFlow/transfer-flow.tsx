@@ -127,10 +127,16 @@ export default function TransferFlow({
                   setFailed(null);
                   setDraft(null);
                 }}
+                _dark={{ color: 'blue.200', _hover: { bg: 'blue.900' } }}
               >
                 Intentar otra transferencia
               </Button>
-              <Button as={Link} to="/" variant="ghost">
+              <Button
+                as={Link}
+                to="/"
+                variant="ghost"
+                _dark={{ color: 'blue.200', _hover: { bg: 'blue.900' } }}
+              >
                 Volver al inicio
               </Button>
             </Stack>
@@ -218,10 +224,21 @@ export default function TransferFlow({
                   setCompleted(null);
                   setReceiptIssuedAt(null);
                 }}
+                _dark={{
+                  bg: 'blue.300',
+                  color: 'gray.900',
+                  _hover: { bg: 'blue.200' },
+                  _active: { bg: 'blue.400' },
+                }}
               >
                 Hacer otra transferencia
               </Button>
-              <Button as={Link} to="/" variant="ghost">
+              <Button
+                as={Link}
+                to="/"
+                variant="ghost"
+                _dark={{ color: 'blue.200', _hover: { bg: 'blue.900' } }}
+              >
                 Volver al inicio
               </Button>
             </Stack>

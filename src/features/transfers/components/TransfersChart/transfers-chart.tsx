@@ -26,18 +26,18 @@ export default function TransfersChart({ transfers, currency }: TransfersChartPr
       position="relative"
       zIndex={10}
       borderWidth="1px"
-      borderColor="#D7E4F0"
-      _dark={{ borderColor: '#3B5A78' }}
+      borderColor="gray.200"
       borderRadius="2xl"
       p={{ base: 4, md: 5 }}
-      bg={"white"}
+      bg="white"
+      _dark={{ borderColor: 'app.border', bg: 'app.surface' }}
     >
       <Heading as="h2" size="sm" mb={4}>
         Transferido por mes ({currency})
       </Heading>
 
       {data.length === 0 ? (
-        <Text color="gray.500">Aún no hay transferencias para mostrar.</Text>
+        <Text color="gray.500" _dark={{ color: 'app.textMuted' }}>Aún no hay transferencias para mostrar.</Text>
       ) : (
         <Box h="260px">
           <ResponsiveContainer width="100%" height="100%">

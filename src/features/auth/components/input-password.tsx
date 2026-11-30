@@ -1,5 +1,5 @@
-import { Button, FormControl, FormErrorMessage, FormHelperText, FormLabel, Input, InputGroup, InputProps, InputRightElement } from "@chakra-ui/react"
-import { EyeClosedIcon, EyeIcon } from "@phosphor-icons/react"
+import { FormControl, FormErrorMessage, FormHelperText, FormLabel, IconButton, Input, InputGroup, InputLeftElement, InputProps, InputRightElement } from "@chakra-ui/react"
+import { EyeClosedIcon, EyeIcon, LockKeyIcon } from "@phosphor-icons/react"
 import { useState } from "react"
 
 interface InputPasswordProps extends InputProps {
@@ -14,16 +14,35 @@ const InputPassword = ({ error, ...props }: InputPasswordProps) => {
     return (
         <FormControl isInvalid={!!error}>
             <FormLabel>Contraseña</FormLabel>
-            <InputGroup size='md'>
+            <InputGroup>
+                <InputLeftElement pointerEvents="none" height="48px" color="gray.400">
+                    <LockKeyIcon size={20} weight="regular" />
+                </InputLeftElement>
                 <Input
-                    type={show ? 'text' : 'password'}
-                    variant={"filled"}
+                    type={show ? "text" : "password"}
+                    variant="outline"
+                    height="48px"
+                    pl="12"
+                    pr="12"
+                    borderColor="gray.200"
+                    _dark={{ borderColor: "app.border", bg: "app.surfaceRaised" }}
+                    _hover={{ borderColor: "gray.300" }}
+                    _focusVisible={{
+                        borderColor: "carbon.500",
+                        boxShadow: "0 0 0 1px var(--chakra-colors-carbon-500)",
+                    }}
+                    autoComplete="current-password"
                     {...props}
                 />
-                <InputRightElement width='4.5rem'>
-                    <Button h='1.75rem' size='sm' onClick={handleShowPassword}>
-                        {show ? <EyeIcon /> : <EyeClosedIcon />}
-                    </Button>
+                <InputRightElement height="48px" width="48px">
+                    <IconButton
+                        variant="ghost"
+                        size="sm"
+                        aria-label={show ? "Ocultar contraseña" : "Mostrar contraseña"}
+                        type="button"
+                        onClick={handleShowPassword}
+                        icon={show ? <EyeIcon size={20} /> : <EyeClosedIcon size={20} />}
+                    />
                 </InputRightElement>
             </InputGroup>
             {error ? (

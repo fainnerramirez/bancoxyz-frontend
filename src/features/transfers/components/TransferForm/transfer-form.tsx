@@ -84,6 +84,11 @@ export default function TransferForm({
                 color={isComplete || isCurrent ? 'white' : 'gray.500'}
                 borderWidth="1px"
                 borderColor={isComplete || isCurrent ? '#17243A' : 'gray.200'}
+                _dark={{
+                  bg: isComplete || isCurrent ? 'blue.300' : 'app.surfaceRaised',
+                  color: isComplete || isCurrent ? 'gray.900' : 'gray.300',
+                  borderColor: isComplete || isCurrent ? 'blue.300' : 'app.border',
+                }}
               >
                 {isComplete ? <CheckIcon size={16} weight="bold" /> : stepNumber}
               </Flex>
@@ -107,6 +112,7 @@ export default function TransferForm({
                   h="1px"
                   mx={{ base: 2, sm: 4 }}
                   bg={isComplete ? '#17243A' : 'gray.200'}
+                  _dark={{ bg: isComplete ? 'blue.300' : 'app.border' }}
                 />
               )}
             </Flex>
@@ -130,7 +136,7 @@ export default function TransferForm({
               autoFocus
               size="lg"
               bg="white"
-              _dark={{ bg: 'gray.700' }}
+              _dark={{ bg: 'app.surfaceRaised' }}
               inputMode="numeric"
               placeholder="Ej. 1020304050"
               {...register('payeerDocument', {
@@ -141,7 +147,18 @@ export default function TransferForm({
             <FormErrorMessage>{errors.payeerDocument?.message}</FormErrorMessage>
             <FormHelperText>Verifica el número antes de continuar.</FormHelperText>
           </FormControl>
-          <Button type="button" size="lg" onClick={handleContinue} rightIcon={<ArrowRightIcon aria-hidden="true" />}>
+          <Button
+            type="button"
+            size="lg"
+            onClick={handleContinue}
+            rightIcon={<ArrowRightIcon aria-hidden="true" />}
+            _dark={{
+              bg: 'blue.300',
+              color: 'gray.900',
+              _hover: { bg: 'blue.200' },
+              _active: { bg: 'blue.400' },
+            }}
+          >
             Continuar
           </Button>
         </Stack>
@@ -174,7 +191,13 @@ export default function TransferForm({
                 Documento {watch('payeerDocument')}
               </Text>
             </Box>
-            <Button size="sm" variant="ghost" onClick={() => setStep(1)} flexShrink={0}>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setStep(1)}
+              flexShrink={0}
+              _dark={{ color: 'blue.200', _hover: { bg: 'blue.900' } }}
+            >
               Cambiar
             </Button>
           </Flex>
@@ -187,7 +210,7 @@ export default function TransferForm({
               size="lg"
               autoFocus
               bg="white"
-              _dark={{ bg: 'gray.700' }}
+              _dark={{ bg: 'app.surfaceRaised' }}
               min="0"
               step="0.01"
               placeholder="0"
@@ -214,7 +237,7 @@ export default function TransferForm({
               type="date"
               size="lg"
               bg="white"
-              _dark={{ bg: 'gray.700' }}
+              _dark={{ bg: 'app.surfaceRaised' }}
               min={today}
               {...register('transferDate', {
                 required: 'Elige una fecha',
@@ -230,10 +253,31 @@ export default function TransferForm({
           </FormControl>
 
           <Flex gap={3} direction={{ base: 'column-reverse', sm: 'row' }}>
-            <Button type="button" size="lg" variant="outline" onClick={() => setStep(1)} flex={1}>
+            <Button
+              type="button"
+              size="lg"
+              variant="outline"
+              onClick={() => setStep(1)}
+              flex={1}
+              _dark={{
+                color: 'blue.200',
+                borderColor: 'blue.300',
+                _hover: { bg: 'whiteAlpha.100' },
+              }}
+            >
               Volver
             </Button>
-            <Button type="submit" size="lg" flex={1}>
+            <Button
+              type="submit"
+              size="lg"
+              flex={1}
+              _dark={{
+                bg: 'blue.300',
+                color: 'gray.900',
+                _hover: { bg: 'blue.200' },
+                _active: { bg: 'blue.400' },
+              }}
+            >
               {isScheduled ? 'Programar transferencia' : 'Revisar transferencia'}
             </Button>
           </Flex>

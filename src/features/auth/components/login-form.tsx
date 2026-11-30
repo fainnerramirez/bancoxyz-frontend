@@ -23,10 +23,11 @@ const LoginForm = ({ onSubmitHandler }: LoginFormProps) => {
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
             <MotionCard delay={0.12}>
-            <Stack spacing={4}>
+            <Stack spacing={5}>
                 <InputEmail
                     error={errors.email?.message}
                     placeholder="Ingresa tu correo"
+                    aria-label="Correo electrónico"
                     {
                     ...register("email",
                         {
@@ -41,7 +42,7 @@ const LoginForm = ({ onSubmitHandler }: LoginFormProps) => {
                 <InputPassword
                     error={errors.password?.message}
                     placeholder='Ingresa tu contraseña'
-                    pr='4.5rem'
+                    aria-label="Contraseña"
                     {
                     ...register("password",
                         {
@@ -54,7 +55,24 @@ const LoginForm = ({ onSubmitHandler }: LoginFormProps) => {
                     )
                     }
                 />
-                <Button type="submit" isLoading={isSubmitting} colorScheme="carbon">Iniciar Sesión</Button>
+                <Button
+                    type="submit"
+                    isLoading={isSubmitting}
+                    loadingText="Iniciando sesión..."
+                    colorScheme="carbon"
+                    height="48px"
+                    mt={1}
+                    fontWeight="bold"
+                    borderRadius="lg"
+                    _dark={{
+                        bg: "blue.300",
+                        color: "gray.900",
+                        _hover: { bg: "blue.200" },
+                        _active: { bg: "blue.400" },
+                    }}
+                >
+                    Iniciar sesión
+                </Button>
             </Stack>
             </MotionCard>
         </form>

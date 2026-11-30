@@ -80,7 +80,7 @@ const HistoryPage = () => {
         borderColor="#D7E4F0"
         borderRadius="2xl"
         bg="white"
-        _dark={{ borderColor: '#3B5A78', bg: 'gray.800' }}
+        _dark={{ borderColor: 'app.border', bg: 'app.surface' }}
         boxShadow="sm"
         p={{ base: 4, md: 6 }}
       >
