@@ -11,10 +11,16 @@ import { getToday } from 'features/transfers/utils/get-today';
 interface TransferFlowProps {
   currency: string;
   accountBalance: number;
+  initialPayeerDocument?: string;
   onSuccess: () => void;
 }
 
-export default function TransferFlow({ currency, accountBalance, onSuccess }: TransferFlowProps) {
+export default function TransferFlow({
+  currency,
+  accountBalance,
+  initialPayeerDocument,
+  onSuccess,
+}: TransferFlowProps) {
   const [draft, setDraft] = useState<TransferFormValues | null>(null);
   const [completed, setCompleted] = useState<TransferFormValues | null>(null);
   const [isSending, setIsSending] = useState(false);
@@ -60,7 +66,12 @@ export default function TransferFlow({ currency, accountBalance, onSuccess }: Tr
   return (
     <>
       <Heading size="lg" mb={6}>Nueva transferencia</Heading>
-      <TransferForm currency={currency} balance={accountBalance} onSubmit={setDraft} />
+      <TransferForm
+        currency={currency}
+        balance={accountBalance}
+        initialPayeerDocument={initialPayeerDocument}
+        onSubmit={setDraft}
+      />
       <TransferConfirmModal
         transfer={draft}
         currency={currency}

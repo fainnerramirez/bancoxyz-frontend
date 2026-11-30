@@ -13,16 +13,22 @@ export interface TransferFormValues {
 interface TransferFormProps {
   currency: string;
   balance: number;
+  initialPayeerDocument?: string;
   onSubmit: (values: TransferFormValues) => void;
 }
 
-export default function TransferForm({ currency, balance, onSubmit }: TransferFormProps) {
+export default function TransferForm({
+  currency,
+  balance,
+  initialPayeerDocument = '',
+  onSubmit,
+}: TransferFormProps) {
   const today = getToday();
   const {
     register, handleSubmit, watch, getValues,
     formState: { errors },
   } = useForm<TransferFormValues>({
-    defaultValues: { payeerDocument: '', transferDate: today },
+    defaultValues: { payeerDocument: initialPayeerDocument, transferDate: today },
   });
 
   const isScheduled = watch('transferDate') > today;

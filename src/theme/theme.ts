@@ -5,6 +5,18 @@ import '@fontsource/ubuntu/500.css';
 import '@fontsource/ubuntu/700.css';
 
 const theme = extendTheme({
+    styles: {
+        global: {
+            html: {
+                scrollBehavior: 'smooth',
+            },
+            '@media (prefers-reduced-motion: reduce)': {
+                html: {
+                    scrollBehavior: 'auto',
+                },
+            },
+        },
+    },
     fonts: {
         heading: `'Ubuntu', sans-serif`,
         body: `'Ubuntu', sans-serif;`,

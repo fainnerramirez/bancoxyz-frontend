@@ -1,4 +1,4 @@
-import { Box, Heading, Text, useColorModeValue, useToken } from '@chakra-ui/react';
+import { Box, Heading, Text, useColorModeValue } from '@chakra-ui/react';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Transfer } from 'features/transfers/types';
 import { getMonthlyTotals } from 'features/transfers/utils/get-monthly-totals';
@@ -11,24 +11,25 @@ interface TransfersChartProps {
 const format = (value: number) => value.toLocaleString('es-CO');
 
 export default function TransfersChart({ transfers, currency }: TransfersChartProps) {
-  const [lightBar, darkBar, lightAxis, darkAxis, lightTooltip, darkTooltip] = useToken('colors', [
-    'mascot.skinShadow',
-    'mascot.skinLight',
-    'mascot.eye',
-    'mascot.furShadow',
-    'mascot.furLight',
-    'mascot.eye',
-  ]);
-  const barColor = useColorModeValue(lightBar, darkBar);
-  const axisColor = useColorModeValue(lightAxis, darkAxis);
-  const tooltipBackground = useColorModeValue(lightTooltip, darkTooltip);
-  const tooltipColor = useColorModeValue(darkTooltip, lightTooltip);
+  const barColor = useColorModeValue('#3B82F6', '#60A5FA');
+  const axisColor = useColorModeValue('#64748B', '#BFDBFE');
+  const tooltipBackground = useColorModeValue('#17243A', '#1D3556');
+  const tooltipColor = '#FFFFFF';
 
   const today = new Date().toLocaleDateString('en-CA');
   const data = getMonthlyTotals(transfers, currency, today);
 
   return (
-    <Box borderWidth="1px" borderRadius="xl" p={4}>
+    <Box
+      position="relative"
+      zIndex={10}
+      borderWidth="1px"
+      borderColor="#D7E4F0"
+      _dark={{ borderColor: '#3B5A78' }}
+      borderRadius="2xl"
+      p={{ base: 4, md: 5 }}
+      bg={"white"}
+    >
       <Heading as="h2" size="sm" mb={4}>
         Transferido por mes ({currency})
       </Heading>

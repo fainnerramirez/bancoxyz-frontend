@@ -1,12 +1,16 @@
 import { Box, Button, Heading, Skeleton } from '@chakra-ui/react';
 import { useEffect } from 'react';
 import { useBalanceStore } from 'features/balance/store/balance-store';
-import TransferForm, { type TransferFormValues } from 'features/transfers/components/TransferForm/transfer-form';
 import TransferFlow from 'features/transfers/components/TransferFlow/transfer-flow';
+import { useLocation } from 'react-router-dom';
 
 const TransferPage = () => {
 
     const { balance, error, fetchBalance } = useBalanceStore();
+    const location = useLocation();
+    const transferState = location.state as { payeerDocument?: unknown } | null;
+    const initialPayeerDocument =
+        typeof transferState?.payeerDocument === 'string' ? transferState.payeerDocument : '';
 
     useEffect(() => {
         fetchBalance();
@@ -24,6 +28,7 @@ const TransferPage = () => {
                 <TransferFlow
                     currency={balance.currency}
                     accountBalance={balance.accountBalance}
+                    initialPayeerDocument={initialPayeerDocument}
                     onSuccess={fetchBalance}
                 />
             ) : (
