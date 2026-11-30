@@ -1,4 +1,4 @@
-import { Stack, Text } from '@chakra-ui/react';
+import { Flex, Stack, Text } from '@chakra-ui/react';
 import { useState } from 'react';
 import type { Transfer } from 'features/transfers/types';
 import { EMPTY_FILTERS, filterTransfers } from 'features/transfers/utils/filter-transfers';
@@ -10,11 +10,18 @@ export default function TransferHistory({ transfers }: { transfers: Transfer[] }
   const filtered = filterTransfers(transfers, filters);
 
   return (
-    <Stack spacing={4}>
+    <Stack spacing={3}>
       <TransferFilters filters={filters} onChange={setFilters} />
-      <Text aria-live="polite" fontSize="sm">
-        Mostrando {filtered.length} de {transfers.length} transferencias
-      </Text>
+      <Flex justify="flex-end">
+        <Text
+          aria-live="polite"
+          fontSize="xs"
+          color="gray.600"
+          _dark={{ color: 'gray.300' }}
+        >
+          Mostrando {filtered.length} de {transfers.length} transferencias
+        </Text>
+      </Flex>
       {filtered.length > 0 ? (
         <TransferTable transfers={filtered} />
       ) : (
