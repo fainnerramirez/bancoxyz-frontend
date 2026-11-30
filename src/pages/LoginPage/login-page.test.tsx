@@ -20,8 +20,8 @@ const session = {
 
 const credentials = { email: 'gabriel@topaz.com', password: '1111' };
 
-const setup = () =>
-    render(
+const setup = async (skipWelcome = true) => {
+    const result = render(
         <ChakraProvider>
             <MemoryRouter
                 initialEntries={['/login']}
@@ -34,22 +34,45 @@ const setup = () =>
             </MemoryRouter>
         </ChakraProvider>
     );
+    if (skipWelcome) {
+        await userEvent.click(screen.getByRole('button', { name: 'Omitir bienvenida' }));
+        await screen.findByLabelText('Correo electrónico');
+    }
+    return result;
+};
 
 const submit = () => {
     return userEvent.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
 }
 
-const fillAndSubmit = () => {
-    userEvent.type(screen.getByLabelText('Correo electrónico'), credentials.email);
-    userEvent.type(screen.getByLabelText('Contraseña'), credentials.password);
-    submit();
+const fillAndSubmit = async () => {
+    await userEvent.type(screen.getByLabelText('Correo electrónico'), credentials.email);
+    await userEvent.type(screen.getByLabelText('Contraseña'), credentials.password);
+    await submit();
 };
 
 beforeEach(() => useAuthStore.setState({ session: null }));
 
+test('muestra la bienvenida y luego permite acceder al login', async () => {
+    await setup(false);
+
+    expect(screen.getByRole('heading', { name: '¡Hola! Te damos la bienvenida' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'La mascota de Banco XYZ te saluda' })).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Omitir bienvenida' }));
+
+    expect(await screen.findByLabelText('Correo electrónico')).toBeInTheDocument();
+});
+
+test('muestra el login automáticamente al terminar la bienvenida', async () => {
+    await setup(false);
+
+    expect(await screen.findByLabelText('Correo electrónico', {}, { timeout: 4000 })).toBeInTheDocument();
+}, 6000);
+
 test('valida los campos vacíos', async () => {
-    setup();
-    submit();
+    await setup();
+    await submit();
 
     expect(await screen.findByText('El correo electrónico es obligatorio')).toBeInTheDocument();
     expect(screen.getByText('La contraseña es obligatoria')).toBeInTheDocument();
@@ -58,8 +81,8 @@ test('valida los campos vacíos', async () => {
 
 test('inicia sesión y redirige al inicio', async () => {
     mockedLogin.mockResolvedValue(session);
-    setup();
-    fillAndSubmit();
+    await setup();
+    await fillAndSubmit();
 
     expect(await screen.findByText('Pantalla de inicio')).toBeInTheDocument();
     expect(mockedLogin).toHaveBeenCalledWith(credentials);
@@ -73,8 +96,8 @@ test('avisa si las credenciales son incorrectas', async () => {
             status: 401,
         } as AxiosResponse)
     );
-    setup();
-    fillAndSubmit();
+    await setup();
+    await fillAndSubmit();
 
     await waitFor(() =>
         expect(toast.error).toHaveBeenCalledWith(
@@ -87,8 +110,8 @@ test('avisa si las credenciales son incorrectas', async () => {
 
 test('avisa si ocurre otro error', async () => {
     mockedLogin.mockRejectedValue(new Error('Sin conexión'));
-    setup();
-    fillAndSubmit();
+    await setup();
+    await fillAndSubmit();
 
     await waitFor(() =>
         expect(toast.error).toHaveBeenCalledWith(

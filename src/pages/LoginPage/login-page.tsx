@@ -9,10 +9,15 @@ import { AxiosError } from "axios"
 import { Navigate } from "react-router-dom"
 import { toast } from "sonner"
 import { PageMotion, MotionCard } from "components/motion/page-motion"
+import { AnimatePresence, useReducedMotion } from "framer-motion"
+import { useEffect, useState } from "react"
+import WelcomeIntro from "./welcome-intro"
 
 const LoginPage = () => {
     const session = useAuthStore((state) => state.session);
     const setSession = useAuthStore((state) => state.setSession);
+    const shouldReduceMotion = useReducedMotion();
+    const [showWelcome, setShowWelcome] = useState(!shouldReduceMotion);
     const textColor = useColorModeValue("blackAlpha.600", "white");
     const pageBackground = useColorModeValue("gray.50", "app.canvas");
     const cardBackground = useColorModeValue("white", "app.surface");
@@ -21,6 +26,16 @@ const LoginPage = () => {
         "0 20px 50px rgba(15, 23, 42, 0.10)",
         "0 24px 60px rgba(0, 0, 0, 0.28)"
     )
+
+    useEffect(() => {
+        if (shouldReduceMotion || session) {
+            setShowWelcome(false);
+            return undefined;
+        }
+
+        const timeout = window.setTimeout(() => setShowWelcome(false), 2800);
+        return () => window.clearTimeout(timeout);
+    }, [session, shouldReduceMotion]);
 
     const handleLogin = async (credentials: CredentialsValue) => {
         try {
@@ -48,7 +63,12 @@ const LoginPage = () => {
     if (session) return <Navigate to="/" replace />;
 
     return (
+        <AnimatePresence mode="wait">
+        {showWelcome ? (
+            <WelcomeIntro key="welcome" onSkip={() => setShowWelcome(false)} />
+        ) : (
         <Box
+            key="login"
             flex="1"
             minH={{ base: "auto", md: "100dvh" }}
             display="flex"
@@ -124,6 +144,8 @@ const LoginPage = () => {
                 </MotionCard>
             </Container>
         </Box>
+        )}
+        </AnimatePresence>
     )
 }
 
