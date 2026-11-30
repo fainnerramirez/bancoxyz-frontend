@@ -1,46 +1,80 @@
-# Getting Started with Create React App
+# BancoXYZ
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Aplicación web de banca desarrollada con React y TypeScript como prueba técnica.
 
-## Available Scripts
+## Funcionalidades
 
-In the project directory, you can run:
+- Inicio y cierre de sesión con rutas protegidas
+- Consulta de saldo
+- Transferencias inmediatas y programadas
+- Historial con filtros por destinatario, valor y fecha
+- Tema claro y oscuro
 
-### `npm start`
+## Tecnologías
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+React, TypeScript, Create React App, Chakra UI v2, React Router v6,
+Zustand, React Hook Form, Axios, Sonner, Jest y React Testing Library.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Requisitos
 
-### `npm test`
+- Node.js 20 o superior
+- npm
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Instalación y ejecución
 
-### `npm run build`
+```bash
+git clone URL_DEL_REPOSITORIO
+cd NOMBRE_DEL_PROYECTO
+npm install
+npm start
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+La aplicación se abre en http://localhost:3000.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Usuarios de prueba
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+| Correo | Contraseña |
+|---|---|
+| gabriel@topaz.com | 1111 |
+| alejo@topaz.com | 2222 |
+| wilson@topaz.com | 3333 |
 
-### `npm run eject`
+## Pruebas
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+npm test
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Compilación
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+```bash
+npm run build
+```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Estructura
 
-## Learn More
+```
+src/
+├── api/          # cliente HTTP y endpoints
+├── components/   # componentes compartidos
+├── features/     # autenticación, saldo y transferencias
+└── pages/        # una carpeta por pantalla
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Decisiones técnicas
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Organización por funcionalidades.
+- La sesión se guarda en `sessionStorage` mediante Zustand.
+- El límite por saldo se valida solo en transferencias para hoy.
+
+## Limitaciones de la API
+
+- No permite peticiones CORS desde el navegador. En desarrollo se usa
+  `src/setupProxy.js` y en Vercel las reglas de `vercel.json`.
+- `POST /transfer` responde con éxito, pero el saldo y el listado no cambian.
+- La ejecución de transferencias programadas depende del servidor y no se
+  puede verificar con la API de prueba.
+
+## Demo
+
+[Ver la aplicación](https://bancoxyz-tau.vercel.app)
